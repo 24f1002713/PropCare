@@ -21,11 +21,14 @@ FROM node:20-alpine
 WORKDIR /app
 COPY server/package*.json ./server/
 WORKDIR /app/server
-RUN npm ci --omit=dev
+RUN npm ci --omit=dev && npm install tsx
 COPY --from=server-build /app/server/prisma ./prisma/
+COPY --from=server-build /app/server/src/utils ./src/utils/
 RUN npx prisma generate
 COPY --from=server-build /app/server/dist ./dist/
 COPY --from=client-build /app/client/dist ../client/dist/
+COPY server/start.sh ./start.sh
+RUN chmod +x start.sh
 
 EXPOSE 3001
-CMD ["sh", "-c", "npx prisma migrate deploy && node dist/index.js"]
+CMD ["sh", "start.sh"]

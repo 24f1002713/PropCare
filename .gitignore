@@ -1,5 +1,21 @@
 node_modules/
 dist/
 .env
+.env.local
 uploads/*
 !uploads/.gitkeep
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Build
+*.tsbuildinfo
